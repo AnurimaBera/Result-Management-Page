@@ -6,12 +6,10 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static final String URL =
-            "jdbc:postgresql://localhost:5432/result_management";
-
-    private static final String USER = "postgres";
-
-    System.getenv("DB_PASSWORD")
+    System.getenv("DB_URL"),
+                System.getenv("DB_USER"),
+                System.getenv("DB_PASSWORD")
+                
     public static Connection getConnection() throws SQLException {
 
         try {
