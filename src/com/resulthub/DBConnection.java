@@ -6,18 +6,30 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    System.getenv("DB_URL"),
-                System.getenv("DB_USER"),
-                System.getenv("DB_PASSWORD")
-                
     public static Connection getConnection() throws SQLException {
+
+        String url = System.getenv("DB_URL");
+        String user = System.getenv("DB_USER");
+        String password = System.getenv("DB_PASSWORD");
+
+        if (url == null || url.isEmpty()) {
+            url = "jdbc:postgresql://localhost:5432/result_management";
+        }
+
+        if (user == null || user.isEmpty()) {
+            user = "postgres";
+        }
+
+        if (password == null || password.isEmpty()) {
+            password = "YOUR_LOCAL_POSTGRES_PASSWORD";
+        }
 
         try {
             Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException e) {
-            throw new SQLException("PostgreSQL JDBC Driver not found!", e);
+            throw new SQLException("PostgreSQL Driver not found!", e);
         }
 
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        return DriverManager.getConnection(url, user, password);
     }
 }
